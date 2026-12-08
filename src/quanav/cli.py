@@ -1,4 +1,4 @@
-"""Command line interface: ``quanav simulate``, ``quanav log-summary``, ``quanav profiles``."""
+"""Command line interface: ``quanav simulate``, ``quanav teach-repeat``, ``quanav log-summary``, ``quanav profiles``."""
 
 from __future__ import annotations
 
@@ -46,6 +46,34 @@ def _cmd_simulate(a) -> int:
     return 0
 
 
+def _cmd_teach_repeat(a) -> int:
+    from .teach_repeat import TRScenario, monte_carlo, scenario_dict
+
+    sc = TRScenario.from_toml(a.scenario) if a.scenario else TRScenario()
+    if a.runs:
+        sc.runs = a.runs
+    if a.filters:
+        sc.filters = a.filters.split(",")
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    summ, res = monte_carlo(sc, processes=a.processes)
+    per_run = [{k: ({f: r[k][f] for f in ("final_err", "rmse", "nees_pos", "false_lock", "used")}
+                    if isinstance(r[k], dict) else r[k]) for k in r} for r in res]
+    doc = {"scenario": scenario_dict(sc), "simulated": True, "summary": summ, "runs": per_run}
+    path = out / f"teach_repeat_{sc.name}.json"
+    path.write_text(json.dumps(doc, indent=2))
+    print(f"{PROJECT_NAME} {__version__} — teach-and-repeat '{sc.name}', {sc.runs} runs (SIMULATED)")
+    print(f"{'filter':>8} {'final med, m':>13} {'p90, m':>8} {'>30 m':>6} {'NEES pos':>9} {'NEES psi':>9} "
+          f"{'HPD95':>6} {'lock':>5}")
+    for k in sc.filters:
+        r = summ[k]
+        print(f"{k:>8} {r['final_err_median']:>13.1f} {r['final_err_p90']:>8.1f} {r['diverged_frac']:>6.2f} "
+              f"{r['nees_pos_mean']:>9.2f} {r['nees_psi_mean']:>9.2f} {r['cover_hpd_95']:>6.2f} "
+              f"{r['false_lock_frac']:>5.2f}")
+    print("wrote", path)
+    return 0
+
+
 def _cmd_log_summary(a) -> int:
     from .logs import fit_noise, read_log
 
@@ -78,6 +106,13 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--out", default="results", help="output folder")
     s.add_argument("--gif", action="store_true", help="also write an animated GIF")
     s.set_defaults(func=_cmd_simulate)
+    tr = sub.add_parser("teach-repeat", help="teach-and-repeat Monte Carlo: TT grid filter vs PF vs EKF")
+    tr.add_argument("--scenario", help="TOML scenario file (see examples/teach_repeat_*.toml)")
+    tr.add_argument("--runs", type=int, help="override number of Monte Carlo runs")
+    tr.add_argument("--filters", help="comma list, e.g. tt16,pf2000,ekf,dense")
+    tr.add_argument("--processes", type=int, help="worker processes (default: all cores)")
+    tr.add_argument("--out", default="results", help="output folder")
+    tr.set_defaults(func=_cmd_teach_repeat)
     lg = sub.add_parser("log-summary", help="read an ArduPilot .bin or PX4 .ulg log (IMU + MAG)")
     lg.add_argument("log")
     lg.add_argument("--fit", action="store_true", help="estimate white-noise densities from a static log")
