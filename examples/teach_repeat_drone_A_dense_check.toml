@@ -1,0 +1,48 @@
+# Teach-and-repeat, drone 20 m/s at 100 m AGL, scenario A on a coarse grid: TT vs the dense grid reference (SIMULATED).
+# No radio, no sky, no pre-loaded maps: corrections come only from loop closures on the own teach pass.
+# Run: quanav teach-repeat --scenario examples/teach_repeat_drone_A_dense_check.toml
+name = "drone-A-dense-check"
+speed = 20.0
+altitude_m = 100.0
+duration_s = 1200.0
+dt = 1.0
+runs = 50
+seed = 1
+heading_sigma_deg = 1.4
+heading_tau_s = 1200.0
+heading_ell_m = 5000.0
+heading_spatial_residual_deg = 0.0
+flow_scale_err = 0.012
+flow_scale_rw = 1e-4
+flow_noise_frac = 0.012
+init_pos_sigma_m = 10.0
+loop_closure_sigma_m = [0.3, 1.2]
+closure_every_s = 10.0
+closure_dropout = 0.3
+thermal_tolerance_m = 54.0
+thermal_search_s_m = 200.0
+thermal_outage_s = [400.0, 520.0]
+false_closure_rate = 0.10
+false_offset_m = [40.0, 300.0]
+mag_scenario = "A"
+win_s = 250.0
+mag_every_s = 250.0
+filters = ["tt16", "tt4", "dense"]
+
+# coarse grid so that the dense 4-D reference fits (12 x 80 x 40 x 20 = 768 000 cells)
+[grid]
+s_step_m = 10.0
+c_step_m = 10.0
+psi_step_deg = 0.5
+k_half = 0.036
+k_step = 0.006
+
+[sources]
+heading = "relative heading error repeat - teach: temporal Gauss-Markov 1.4 deg (design), tau 1200 s (600-1800); the spatial part (ell 5 km) is common to both passes and cancels - docs/research/loop-closure-scheme.md sec. 3.5 and sec. 6"
+flow = "optical flow + lidar odometry: scale error 1.2 % (scenario range 0.5 / 1.2 / 3 %), white noise 1.2 % - docs/research/README.md (flow_dr), physics-limits.md sec. 7"
+thermal = "keyframe registration 0.31-1.24 m at 100 m AGL (0.5-2 px at GSD 0.62 m), cross-track tolerance 54 m (half footprint) - loop-closure-scheme.md sec. 2 table; dropout 0.3 is an assumption (sec. 6)"
+thermal_outage = "120 s without thermal contrast: about tau_max = tol / (v * dpsi) = 110 s at 1.4 deg (docs/research/quantum-directions.md); ASSUMPTION for the stress window"
+false_closures = "10 % false thermal closures (self-similar terrain), robustness requirement of docs/algorithms/tt-filter-spec.md sec. 5; offsets 40-300 m are an ASSUMPTION"
+thermal_search_s_m = "along-track keyframe search window 200 m: ASSUMPTION"
+magnetic = "scenario A: along-track sigma 100 m (90-140), gross-error rate 0.34 (0.26-0.42), L = 10 km window (win_s 250-500 s) - loop-closure-scheme.md sec. 1.5 and sec. 6; tt-filter-spec.md sec. 3"
+filters = "TT ranks 16/4 against the dense grid with the same operators (no rounding) - tt-filter-spec.md sec. 4; the coarse steps are an ASSUMPTION to keep the dense reference in memory"
