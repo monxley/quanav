@@ -1,0 +1,17 @@
+# Fixed-wing mapping drone, 20-minute GNSS outage. SIMULATED.
+name = "drone-mapping"
+duration_s = 1200
+dt = 0.1
+speed = 20.0
+leg_m = 3000
+turn_radius_m = 80
+heading_deg = 75
+mag_period_s = 0.5
+map_std_nt = 260            # EMAG2v3 4 km, Ekaterinburg window
+map_corr_len_m = 22000      # matched to median |grad| 13.8 nT/km
+map_error_nt = 95           # EMAG2v3 per-cell error over Russia
+map_error_corr_len_m = 15000 # assumption 10-20 km, spatially correlated map error
+offset_rw_nt_rths = 0.2     # quiet day; "storm" preset = 1.0
+runs = 30
+seed = 21
+profiles = ["mems", "mems_magnav", "quantum"]

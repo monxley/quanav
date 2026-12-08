@@ -1,0 +1,50 @@
+[
+ {
+  "n": 6,
+  "M": 64,
+  "K": 4,
+  "M_over_K": 16.0,
+  "iterations": 3,
+  "p_success_theory": 0.9613189697265625,
+  "p_success_aer": 0.95975,
+  "shots": 4000,
+  "cx_mask_oracle_circuit": 1260,
+  "coherent_oracle_cnot_lower_bound": 2268,
+  "ibm_fez_fidelity_upper_bound": 0.027499162798352735,
+  "classical_scan_evaluations": 64,
+  "classical_finds_all_marked": true,
+  "note": "mask oracle is built from the classical scan; Aer time is a classical simulation; no speed-up claimed"
+ },
+ {
+  "n": 8,
+  "M": 256,
+  "K": 2,
+  "M_over_K": 128.0,
+  "iterations": 8,
+  "p_success_theory": 0.9956198656943223,
+  "p_success_aer": 0.9955,
+  "shots": 4000,
+  "cx_mask_oracle_circuit": 5280,
+  "coherent_oracle_cnot_lower_bound": 24480,
+  "ibm_fez_fidelity_upper_bound": 2.884067409062254e-07,
+  "classical_scan_evaluations": 256,
+  "classical_finds_all_marked": true,
+  "note": "mask oracle is built from the classical scan; Aer time is a classical simulation; no speed-up claimed"
+ },
+ {
+  "n": 10,
+  "M": 1024,
+  "K": 77,
+  "M_over_K": 13.2987012987013,
+  "iterations": 2,
+  "p_success_theory": 0.9672700104777051,
+  "p_success_aer": 0.96625,
+  "shots": 4000,
+  "cx_mask_oracle_circuit": 69264,
+  "coherent_oracle_cnot_lower_bound": 24552,
+  "ibm_fez_fidelity_upper_bound": 1.6112459462226065e-86,
+  "classical_scan_evaluations": 1024,
+  "classical_finds_all_marked": true,
+  "note": "mask oracle is built from the classical scan; Aer time is a classical simulation; no speed-up claimed"
+ }
+]

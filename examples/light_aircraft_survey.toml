@@ -1,0 +1,17 @@
+# Light aircraft on a survey pattern, 30-minute GNSS outage. SIMULATED.
+name = "light-aircraft-survey"
+duration_s = 1800
+dt = 0.1
+speed = 55.0          # m/s (~107 kn)
+leg_m = 12000
+turn_radius_m = 600
+heading_deg = 30
+mag_period_s = 1.0
+map_std_nt = 260            # EMAG2v3 4 km, Ekaterinburg window
+map_corr_len_m = 22000      # matched to median |grad| 13.8 nT/km
+map_error_nt = 95           # EMAG2v3 per-cell error over Russia
+map_error_corr_len_m = 15000 # assumption 10-20 km, spatially correlated map error
+offset_rw_nt_rths = 0.2     # quiet day; "storm" preset = 1.0
+runs = 30
+seed = 7
+profiles = ["mems", "mems_magnav", "quantum"]
