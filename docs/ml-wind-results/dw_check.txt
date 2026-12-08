@@ -1,0 +1,4 @@
+tilt error 0.3 deg, start-of-window force off: {'wind level': 'ridge 3.743 vs prior 3.625 m/s', 'wind change dw': 'ridge 0.562 vs prior 0.553 m/s'}
+tilt error 0.3 deg, start-of-window force ON : {'wind level': 'ridge 3.747 vs prior 3.625 m/s', 'wind change dw': 'ridge 0.562 vs prior 0.553 m/s'}
+tilt error 0.02 deg, start-of-window force off: {'wind level': 'ridge 3.740 vs prior 3.625 m/s', 'wind change dw': 'ridge 0.562 vs prior 0.553 m/s'}
+tilt error 0.02 deg, start-of-window force ON : {'wind level': 'ridge 3.743 vs prior 3.625 m/s', 'wind change dw': 'ridge 0.562 vs prior 0.553 m/s'}

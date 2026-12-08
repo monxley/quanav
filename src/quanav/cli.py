@@ -74,6 +74,12 @@ def _cmd_teach_repeat(a) -> int:
     return 0
 
 
+def _cmd_ml_wind(a) -> int:
+    from .ml.bench import main as ml_main
+
+    return ml_main(a.rest)
+
+
 def _cmd_log_summary(a) -> int:
     from .logs import fit_noise, read_log
 
@@ -113,6 +119,10 @@ def main(argv: list[str] | None = None) -> int:
     tr.add_argument("--processes", type=int, help="worker processes (default: all cores)")
     tr.add_argument("--out", default="results", help="output folder")
     tr.set_defaults(func=_cmd_teach_repeat)
+    mw = sub.add_parser("ml-wind", help="passive ML wind / air-velocity benchmark (synthetic; pass options after --)",
+                        add_help=False)
+    mw.add_argument("rest", nargs=argparse.REMAINDER, help="options of 'python -m quanav.ml' (try -- --help)")
+    mw.set_defaults(func=_cmd_ml_wind)
     lg = sub.add_parser("log-summary", help="read an ArduPilot .bin or PX4 .ulg log (IMU + MAG)")
     lg.add_argument("log")
     lg.add_argument("--fit", action="store_true", help="estimate white-noise densities from a static log")
