@@ -1,0 +1,327 @@
+{
+ "env": {
+  "python": "3.13.5",
+  "qiskit": "1.4.6",
+  "qiskit_aer": "0.18.4",
+  "numpy": "2.5.5",
+  "machine": "x86_64",
+  "processor": "n/a"
+ },
+ "runs": [
+  {
+   "n": 6,
+   "M": 64,
+   "nx": 8,
+   "ny": 8,
+   "L": 4,
+   "sigma_u": 0.1,
+   "map_std_u": 0.3100677699925992,
+   "tau": 13.276704135987622,
+   "K": 4,
+   "true_marked": true,
+   "classical_full_scan": {
+    "r_evals": 64,
+    "cell": 32,
+    "err_cells": 0.0,
+    "time_s": 0.00010866802767850459
+   },
+   "classical_likelihood_weighting": {
+    "r_evals": 64,
+    "map_cell": 32,
+    "err_cells_map": 0.0,
+    "expected_err_cells": 0.1946467405155901,
+    "p_true": 0.9139112256181497
+   },
+   "classical_random_until_marked_expected_calls": 16.0,
+   "numpy_amplitude_analog": {
+    "iters": 3,
+    "p_success": 0.9613189697265625,
+    "p_true_cell": 0.24032974243164062,
+    "time_s": 4.5172986574471e-05,
+    "note": "O(M) per iteration; this is a simulation, not a speed-up"
+   },
+   "numpy_soft_reweight": {
+    "iters": 3,
+    "argmax": 32,
+    "err_cells": 0.0,
+    "p_true": 0.9388665914636374
+   },
+   "qiskit_known_K": {
+    "iters": 3,
+    "oracle_calls": 3,
+    "p_success_theory": 0.9613189697265625,
+    "p_success_measured": 0.95875,
+    "shots": 4000,
+    "p_true_cell_measured": 0.2405,
+    "top_cell": 40,
+    "err_cells_top": 1.0,
+    "aer_depth": 32,
+    "aer_ops": {
+     "u2": 40,
+     "x": 18,
+     "mcx": 15,
+     "measure": 6,
+     "u1": 1,
+     "barrier": 1
+    },
+    "hw_basis": "cx,rz,sx,x (no ancillas, no topology)",
+    "hw_cx": 1260,
+    "hw_depth": 2437,
+    "t_transpile_s": 0.05751332000363618,
+    "t_run_s": 0.01150581901310943
+   },
+   "qiskit_bbht_unknown_K": {
+    "trials": 30,
+    "oracle_calls_mean": 1.1,
+    "oracle_calls_median": 1.0,
+    "oracle_calls_max": 3,
+    "sqrt_M_over_K": 4.0,
+    "M_over_K": 16.0,
+    "err_cells_mean": 2.8284271247461894
+   },
+   "qiskit_durr_hoyer_argmin": {
+    "runs": 10,
+    "p_found_argmin": 1.0,
+    "oracle_calls_mean": 9.8,
+    "bbht_rounds_mean": 2.9,
+    "err_cells_mean": 0.0,
+    "budget": 181,
+    "note": "the oracle of every round is built from a bitmask: the classical side already knows argmin"
+   }
+  },
+  {
+   "n": 8,
+   "M": 256,
+   "nx": 16,
+   "ny": 16,
+   "L": 4,
+   "sigma_u": 0.1,
+   "map_std_u": 0.3235403393284188,
+   "tau": 13.276704135987622,
+   "K": 2,
+   "true_marked": true,
+   "classical_full_scan": {
+    "r_evals": 256,
+    "cell": 5,
+    "err_cells": 1.0,
+    "time_s": 0.00010227799066342413
+   },
+   "classical_likelihood_weighting": {
+    "r_evals": 256,
+    "map_cell": 5,
+    "err_cells_map": 1.0,
+    "expected_err_cells": 0.9418804624098372,
+    "p_true": 0.05813570403725441
+   },
+   "classical_random_until_marked_expected_calls": 128.0,
+   "numpy_amplitude_analog": {
+    "iters": 8,
+    "p_success": 0.9956198656943223,
+    "p_true_cell": 0.49780993284716113,
+    "time_s": 4.769599763676524e-05,
+    "note": "O(M) per iteration; this is a simulation, not a speed-up"
+   },
+   "numpy_soft_reweight": {
+    "iters": 8,
+    "argmax": 5,
+    "err_cells": 1.0,
+    "p_true": 0.00010772990972103625
+   },
+   "qiskit_known_K": {
+    "iters": 8,
+    "oracle_calls": 8,
+    "p_success_theory": 0.9956198656943223,
+    "p_success_measured": 0.9965,
+    "shots": 4000,
+    "p_true_cell_measured": 0.492,
+    "top_cell": 5,
+    "err_cells_top": 1.0,
+    "aer_depth": 50,
+    "aer_ops": {
+     "u2": 132,
+     "mcx": 24,
+     "x": 24,
+     "u1": 10,
+     "measure": 8,
+     "h": 2,
+     "barrier": 1
+    },
+    "hw_basis": "cx,rz,sx,x (no ancillas, no topology)",
+    "hw_cx": 5280,
+    "hw_depth": 9697,
+    "t_transpile_s": 0.04831451698555611,
+    "t_run_s": 0.02418507300899364
+   },
+   "qiskit_bbht_unknown_K": {
+    "trials": 30,
+    "oracle_calls_mean": 43.56666666666667,
+    "oracle_calls_median": 38.5,
+    "oracle_calls_max": 123,
+    "sqrt_M_over_K": 11.313708498984761,
+    "M_over_K": 128.0,
+    "err_cells_mean": 0.0
+   },
+   "qiskit_durr_hoyer_argmin": {
+    "runs": 10,
+    "p_found_argmin": 0.9,
+    "oracle_calls_mean": 243.3,
+    "bbht_rounds_mean": 13.5,
+    "err_cells_mean": 1.123606797749979,
+    "budget": 361,
+    "note": "the oracle of every round is built from a bitmask: the classical side already knows argmin"
+   }
+  },
+  {
+   "n": 10,
+   "M": 1024,
+   "nx": 32,
+   "ny": 32,
+   "L": 4,
+   "sigma_u": 0.1,
+   "map_std_u": 0.6360106399338183,
+   "tau": 13.276704135987622,
+   "K": 77,
+   "true_marked": true,
+   "classical_full_scan": {
+    "r_evals": 1024,
+    "cell": 692,
+    "err_cells": 1.0,
+    "time_s": 0.00015545799396932125
+   },
+   "classical_likelihood_weighting": {
+    "r_evals": 1024,
+    "map_cell": 692,
+    "err_cells_map": 1.0,
+    "expected_err_cells": 2.9115514734323265,
+    "p_true": 0.048076035683226985
+   },
+   "classical_random_until_marked_expected_calls": 13.2987012987013,
+   "numpy_amplitude_analog": {
+    "iters": 2,
+    "p_success": 0.967270010477705,
+    "p_true_cell": 0.012561948188022143,
+    "time_s": 0.00010433600982651114,
+    "note": "O(M) per iteration; this is a simulation, not a speed-up"
+   },
+   "numpy_soft_reweight": {
+    "iters": 2,
+    "argmax": 692,
+    "err_cells": 1.0,
+    "p_true": 0.05117757906975342
+   },
+   "qiskit_known_K": {
+    "iters": 2,
+    "oracle_calls": 2,
+    "p_success_theory": 0.9672700104777051,
+    "p_success_measured": 0.9665,
+    "shots": 4000,
+    "p_true_cell_measured": 0.0115,
+    "top_cell": 816,
+    "err_cells_top": 6.4031242374328485,
+    "aer_depth": 314,
+    "aer_ops": {
+     "x": 350,
+     "mcx": 156,
+     "u2": 43,
+     "measure": 10,
+     "h": 5,
+     "u1": 1,
+     "barrier": 1
+    },
+    "hw_basis": "cx,rz,sx,x (no ancillas, no topology)",
+    "hw_cx": 69264,
+    "hw_depth": 139379,
+    "t_transpile_s": 0.04816860900609754,
+    "t_run_s": 0.029570938990218565
+   },
+   "qiskit_bbht_unknown_K": {
+    "trials": 30,
+    "oracle_calls_mean": 7.933333333333334,
+    "oracle_calls_median": 5.0,
+    "oracle_calls_max": 62,
+    "sqrt_M_over_K": 3.6467384467084143,
+    "M_over_K": 13.2987012987013,
+    "err_cells_mean": 1.7
+   },
+   "qiskit_durr_hoyer_argmin": {
+    "runs": 10,
+    "p_found_argmin": 1.0,
+    "oracle_calls_mean": 112.1,
+    "bbht_rounds_mean": 8.8,
+    "err_cells_mean": 1.0,
+    "budget": 721,
+    "note": "the oracle of every round is built from a bitmask: the classical side already knows argmin"
+   }
+  }
+ ],
+ "aer_scaling": [
+  {
+   "n": 6,
+   "M": 64,
+   "statevector_MiB": 0.0009765625,
+   "t_transpile_s": 0.04581321601290256,
+   "t_run_one_iter_s": 0.016454841010272503,
+   "hw_cx_one_iter": 168,
+   "hw_depth_one_iter": 330
+  },
+  {
+   "n": 8,
+   "M": 256,
+   "statevector_MiB": 0.00390625,
+   "t_transpile_s": 0.04088145401328802,
+   "t_run_one_iter_s": 0.01830524401157163,
+   "hw_cx_one_iter": 440,
+   "hw_depth_one_iter": 825
+  },
+  {
+   "n": 10,
+   "M": 1024,
+   "statevector_MiB": 0.015625,
+   "t_transpile_s": 0.04323486200883053,
+   "t_run_one_iter_s": 0.018212483992101625,
+   "hw_cx_one_iter": 888,
+   "hw_depth_one_iter": 1817
+  },
+  {
+   "n": 12,
+   "M": 4096,
+   "statevector_MiB": 0.0625,
+   "t_transpile_s": 0.04539544999715872,
+   "t_run_one_iter_s": 0.01707992801675573,
+   "hw_cx_one_iter": 1464,
+   "hw_depth_one_iter": 3197
+  },
+  {
+   "n": 14,
+   "M": 16384,
+   "statevector_MiB": 0.25,
+   "t_transpile_s": 0.04555009602336213,
+   "t_run_one_iter_s": 0.017551985976751894,
+   "hw_cx_one_iter": 2168,
+   "hw_depth_one_iter": 4961
+  },
+  {
+   "n": 16,
+   "M": 65536,
+   "statevector_MiB": 1.0,
+   "t_transpile_s": 0.04091802699258551,
+   "t_run_one_iter_s": 0.3603366540046409,
+   "hw_cx_one_iter": 3000,
+   "hw_depth_one_iter": 7109
+  },
+  {
+   "n": 20,
+   "M": 1048576,
+   "statevector_MiB": 16.0,
+   "t_transpile_s": 0.04964510101126507,
+   "t_run_one_iter_s": 0.6789284209953621
+  },
+  {
+   "n": 24,
+   "M": 16777216,
+   "statevector_MiB": 256.0,
+   "t_transpile_s": 0.044374527991749346,
+   "t_run_one_iter_s": 1.6471485920192208
+  }
+ ]
+}
