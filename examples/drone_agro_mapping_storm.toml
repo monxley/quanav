@@ -1,0 +1,17 @@
+# Same as drone_agro_mapping.toml but with a geomagnetic storm (K = 5) offset drift. SIMULATED.
+name = "drone-mapping-storm"
+duration_s = 1200
+dt = 0.1
+speed = 20.0
+leg_m = 3000
+turn_radius_m = 80
+heading_deg = 75
+mag_period_s = 0.5
+map_std_nt = 260
+map_corr_len_m = 22000
+map_error_nt = 95
+map_error_corr_len_m = 15000
+offset_preset = "storm"     # 1.0 nT/sqrt(s) instead of 0.2
+runs = 30
+seed = 21
+profiles = ["mems", "mems_magnav", "quantum"]
