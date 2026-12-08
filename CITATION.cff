@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Quanav: GNSS-denied navigation on low-cost sensors and open magnetic maps, benchmarked against simulated quantum sensors"
+abstract: "Research prototype. Monte Carlo simulator comparing low-cost MEMS inertial navigation with and without magnetic-anomaly map matching against a simulated quantum IMU reference, plus ArduPilot and PX4 log readers."
+type: software
+authors:
+  - family-names: Borisov
+    given-names: Davyd
+    website: "https://borisoff.moscow"
+repository-code: "https://github.com/monxley/quanav"
+url: "https://borisoff.moscow"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-08
+keywords:
+  - gnss-denied
+  - navigation
+  - magnetometer
+  - kalman-filter
+  - ardupilot
+  - px4
+  - quantum-sensing
