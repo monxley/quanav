@@ -227,6 +227,8 @@ Full list with notes: [docs/sources.md](docs/sources.md).
 
 **Quanav** — открытый исследовательский прототип: навигация без GPS для дронов и малой авиации на дешёвых датчиках и открытых магнитных картах. Мы сравниваем три профиля: дешёвый MEMS без коррекции, тот же MEMS с привязкой к карте магнитных аномалий (EKF) и **симулированный квантовый IMU** как эталон точности. Квантовые датчики здесь — планка, а не товар: проект измеряет, насколько близко к ней подходит недорогое железо. Есть чтение настоящих логов ArduPilot (`.bin`) и PX4 (`.ulg`), подключаемый интерфейс датчиков и загрузчик карты EMAG2v3. Все цифры ошибок получены **в симуляции**. С реалистичными параметрами EMAG2v3 на высоте 4 км (ошибка карты 95 нТл, пространственно коррелированная) преимущество «MEMS + карта» по медиане в конце отказа GNSS почти пропало для самолёта (≈1,1× вместо ≈17×) и уменьшилось для дрона (≈1,8× вместо ≈3×), а симулированный квантовый эталон заметно впереди. Это не сертифицированная авионика, летать по ней нельзя. Наша позиция: это слой рядом с GNSS, а не замена.
 
+Квантовые сертификаты автора: [Author's quantum credentials](#authors-quantum-credentials).
+
 ## Use it in your project
 
 **EN.** Building a drone, a survey platform or a research rig and want to test GNSS-backup ideas on your own sensors? I can help adapt Quanav to your IMU, magnetometer and flight controller (ArduPilot or PX4), read your logs and set up the companion-computer side. Contact: **<https://borisoff.moscow>** · or open an [issue](https://github.com/monxley/quanav/issues).
@@ -237,7 +239,18 @@ Full list with notes: [docs/sources.md](docs/sources.md).
 
 **Davyd Borisov** — developer and automation engineer, brand Borisoff · <https://borisoff.moscow> · GitHub [@monxley](https://github.com/monxley)
 
-Learning behind this project (December 2026): IBM Quantum Enigmas ([Credly badge](https://www.credly.com/badges/6d4ebe25-6d27-46c2-8124-cfae7016db8b)) · IBM Quantum "Use a quantum computer today" · Life in AI World QTM-121 Quantum Sensing and Metrology ([certificate](https://lifeinaiworld.com/certificate/LAIW-2026-F7AAD91CAA7F42BFAA6EC8E87B35208C)).
+Quantum credentials: see [Author's quantum credentials](#authors-quantum-credentials).
+
+## Author's quantum credentials
+
+| Credential | Issued by | Date | Link |
+|---|---|---|---|
+| Using a Quantum Computer | IBM (Credly) | 6 Dec 2026 | [Credly badge](https://www.credly.com/badges/2fe8aa0b-32a2-4f7e-9dc8-752efb6291a6) |
+| Quantum Enigmas | IBM SkillsBuild with Université de Sherbrooke (Credly) | 6 Dec 2026 | [Credly badge](https://www.credly.com/badges/6d4ebe25-6d27-46c2-8124-cfae7016db8b) |
+| Transitioning to Quantum-Safe Cryptography on IBM Z (Foundational) | IBM (Credly) | 28 Jun 2026 | [Credly badge](https://www.credly.com/badges/381abfbb-ebf3-4d71-a9d8-3ec25ec76dae) |
+| QTM-121 Quantum Sensing and Metrology | Life in AI World, certificate of completion (non-academic) | 6 Dec 2026 | [certificate](https://lifeinaiworld.com/certificate/LAIW-2026-F7AAD91CAA7F42BFAA6EC8E87B35208C) |
+
+Credly profile: <https://www.credly.com/users/davyd-borisov>
 
 ## License
 
