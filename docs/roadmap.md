@@ -7,5 +7,5 @@
 5. **Airspeed and baro aiding**, wind.
 6. **Quantum sensors as drop-in profiles:** when quantum magnetometers or cold-atom IMUs become affordable, they plug in as another `MagnetometerSensor` / `IMUSensor`. Their profiles stay labelled *simulated* until someone contributes real logs.
 
-7. **v0.3:** multi-modal TT/grid filter and Viterbi-based position fix ([docs/algorithms/](algorithms/README.md)); runtime on a Raspberry Pi and an RM3100 bench are **not yet measured**.
+7. **v0.3:** multi-modal TT/grid filter (first version in simulation: [tt-filter.md](tt-filter.md)) and Viterbi-based position fix ([docs/algorithms/](algorithms/README.md)); runtime on a Raspberry Pi and an RM3100 bench are **not yet measured**. Next for the TT filter: the return leg (reverse direction), magnetic-only re-joining with a wide prior, float32, a Pi measurement.
 8. **Ground-side quantum benchmark** (`quanav.quantum`, done in 0.2.x): Grover and QAOA against classical baselines, not for board use ([docs/quantum/](quantum/README.md)).
