@@ -1,0 +1,42 @@
+name: prune-branches
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete verified merged branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          branches=(
+          "cursor/riekf-se23-heading-replay-a140|f9e9425a42153e11cdedc71ec24f3305a9da5428"
+          )
+          fail=0
+          for entry in "${branches[@]}"; do
+            b="${entry%%|*}"
+            expected="${entry##*|}"
+            if [ "$b" = "main" ]; then continue; fi
+            current="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/${b}" --jq .object.sha 2>/dev/null || true)"
+            if [ -z "$current" ]; then
+              echo "MISSING $b"
+              continue
+            fi
+            if [ "$current" != "$expected" ]; then
+              echo "SKIP $b tip moved: $current != $expected"
+              continue
+            fi
+            if gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/heads/${b}"; then
+              echo "DELETED $b"
+            else
+              echo "FAILED $b"
+              fail=1
+            fi
+          done
+          exit "$fail"
