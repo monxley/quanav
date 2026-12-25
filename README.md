@@ -279,6 +279,112 @@ Quantum credentials: see [Author's quantum credentials](#authors-quantum-credent
 
 Credly profile: <https://www.credly.com/users/davyd-borisov>
 
+## Real-World Usage Examples
+
+All runs are simulated and deterministic. The synthetic logs below use the default seed `5`.
+
+### 1. Replay a trajectory with the 90° calibration leg (RI-EKF)
+
+`calibrated-home` is the synthetic scenario that includes the short transverse leg near takeoff, which makes the heading-drift bias (b_\psi) observable. `--write-synthetic` creates the log first, then replays it:
+
+```sh
+quanav replay results/demo.qnav.npz --write-synthetic --scenario calibrated-home --out results/replay
+```
+
+```text
+wrote results/demo.qnav.npz
+Quanav 0.3.0 — replay 'calibrated-home' filter=riekf (SIMULATED)
+ATE RMSE, m     0.4251
+RPE trans, m    0.3031
+NEES / dim      3.3861   (target 1.0)
+final err, m    4.3953
+wrote results/replay/report.json
+wrote results/replay/report.md
+```
+
+### 2. Compare with the same log flown without the calibration leg
+
+`straight-home` keeps one heading, so (b_\psi) stays weakly observable:
+
+```sh
+quanav replay results/straight.qnav.npz --write-synthetic --scenario straight-home --out results/straight
+```
+
+```text
+wrote results/straight.qnav.npz
+Quanav 0.3.0 — replay 'straight-home' filter=riekf (SIMULATED)
+ATE RMSE, m     1.1398
+RPE trans, m    1.6823
+NEES / dim      3.7961   (target 1.0)
+final err, m    4.7006
+wrote results/straight/report.json
+wrote results/straight/report.md
+```
+
+And the Euclidean baseline on the calibrated log:
+
+```sh
+quanav replay results/demo.qnav.npz --filter euclidean --out results/replay-eucl
+```
+
+```text
+Quanav 0.3.0 — replay 'calibrated-home' filter=euclidean (SIMULATED)
+ATE RMSE, m     1102.9381
+RPE trans, m    72.1501
+NEES / dim      16767.6719   (target 1.0)
+final err, m    4022.5141
+```
+
+| Replay (seed 5) | ATE RMSE, m | RPE trans, m | NEES / dim | Final error, m |
+|---|---|---|---|---|
+| `calibrated-home`, `riekf` | 0.4251 | 0.3031 | 3.3861 | 4.3953 |
+| `straight-home`, `riekf` | 1.1398 | 1.6823 | 3.7961 | 4.7006 |
+| `calibrated-home`, `euclidean` | 1102.9381 | 72.1501 | 16767.6719 | 4022.5141 |
+
+### 3. Read the deterministic JSON and Markdown reports
+
+`results/replay/report.json`:
+
+```json
+{
+  "ate": {"aligned": true, "max_m": 2.057574279774695, "mean_m": 0.37913619993855463, "median_m": 0.365311663801324, "n": 1613, "rmse_m": 0.4251062708377182},
+  "bpsi_hat_deg": 3.3309484499141133,
+  "filter": "riekf",
+  "final_pos_err_m": 4.395324589371091,
+  "log": "results/demo.qnav.npz",
+  "nees": {"mean": 3.3860721337081774, "median": 2.066604290497503, "n": 1612, "p90": 8.15858791574752, "target": 1.0},
+  "recovery_triggers": 0,
+  "rejected": 1,
+  "rpe": {"delta_steps": 20, "n": 1593, "rot_mean_deg": 0.03199896734916427, "rot_rmse_deg": 0.0507101322245967, "trans_mean_m": 0.24738034014841873, "trans_median_m": 0.22347189306522053, "trans_rmse_m": 0.30307010001272},
+  "scenario": "calibrated-home",
+  "seed": 5,
+  "simulated": true,
+  "updates": 3224
+}
+```
+
+`results/replay/report.md`:
+
+```markdown
+# Quanav replay report (SIMULATED)
+
+- log: `results/demo.qnav.npz`
+- scenario: `calibrated-home`  seed: `5`  filter: `riekf`
+
+| metric | value |
+|---|---|
+| ATE RMSE, m | 0.4251 |
+| ATE median, m | 0.3653 |
+| RPE trans RMSE, m | 0.3031 |
+| NEES / dim (target 1.0) | 3.3861 |
+| NEES median | 2.0666 |
+| final horizontal error, m | 4.3953 |
+| heading-bias estimate, deg | 3.3309 |
+```
+
+Re-running the same command on the same log reproduces the same report byte for byte. `--seed` changes the synthetic log.
+
+
 ## License
 
 Apache-2.0, see [LICENSE](LICENSE). Cite via [CITATION.cff](CITATION.cff). Contributions welcome: [CONTRIBUTING.md](CONTRIBUTING.md).
