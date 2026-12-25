@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "quanav"
-version = "0.1.0"
+version = "0.3.0"
 description = "GPS-free navigation for drones and light aircraft on low-cost sensors and open magnetic maps, benchmarked against simulated quantum sensors. Research prototype."
 readme = "README.md"
 license = "Apache-2.0"

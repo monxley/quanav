@@ -1,4 +1,4 @@
-"""Command line interface: ``quanav simulate``, ``quanav teach-repeat``, ``quanav log-summary``, ``quanav profiles``."""
+"""CLI: simulate, teach-repeat, replay, log-summary, profiles."""
 
 from __future__ import annotations
 
@@ -74,6 +74,27 @@ def _cmd_teach_repeat(a) -> int:
     return 0
 
 
+def _cmd_replay(a) -> int:
+    from .replay import replay, synthesize_log, write_log
+
+    log_path = a.log
+    if a.write_synthetic:
+        payload = synthesize_log(a.scenario, seed=a.seed)
+        write_log(log_path, payload)
+        print("wrote", log_path)
+        if a.out is None:
+            return 0
+    report = replay(log_path, out_dir=a.out or "results/replay", kind=a.filter)
+    print(f"{PROJECT_NAME} {__version__} — replay '{report.get('scenario')}' filter={report['filter']} (SIMULATED)")
+    print(f"ATE RMSE, m     {report['ate']['rmse_m']:.4f}")
+    print(f"RPE trans, m    {report['rpe']['trans_rmse_m']:.4f}")
+    print(f"NEES / dim      {report['nees']['mean']:.4f}   (target 1.0)")
+    print(f"final err, m    {report['final_pos_err_m']:.4f}")
+    for f in report.get("wrote", []):
+        print("wrote", f)
+    return 0
+
+
 def _cmd_ml_wind(a) -> int:
     from .ml.bench import main as ml_main
 
@@ -119,6 +140,17 @@ def main(argv: list[str] | None = None) -> int:
     tr.add_argument("--processes", type=int, help="worker processes (default: all cores)")
     tr.add_argument("--out", default="results", help="output folder")
     tr.set_defaults(func=_cmd_teach_repeat)
+    rp = sub.add_parser("replay", help="deterministic sensor-log replay with ATE / RPE / NEES")
+    rp.add_argument("log", help="path to a .qnav.npz log (see quanav.replay)")
+    rp.add_argument("--out", default="results/replay", help="folder for report.json and report.md")
+    rp.add_argument("--filter", default="riekf", choices=("riekf", "euclidean"),
+                    help="riekf (default) or the Euclidean baseline")
+    rp.add_argument("--write-synthetic", action="store_true",
+                    help="write a synthetic log to <log> before replaying")
+    rp.add_argument("--scenario", default="calibrated-home",
+                    help="synthetic scenario: calibrated-home | straight-home | survey")
+    rp.add_argument("--seed", type=int, default=5, help="synthetic-log seed")
+    rp.set_defaults(func=_cmd_replay)
     mw = sub.add_parser("ml-wind", help="passive ML wind / air-velocity benchmark (synthetic; pass options after --)",
                         add_help=False)
     mw.add_argument("rest", nargs=argparse.REMAINDER, help="options of 'python -m quanav.ml' (try -- --help)")

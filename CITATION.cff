@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/monxley/quanav"
 url: "https://borisoff.moscow"
 license: Apache-2.0
-version: 0.1.0
+version: 0.3.0
 date-released: 2026-12-08
 keywords:
   - gnss-denied

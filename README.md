@@ -56,6 +56,7 @@ pip install -e ".[logs]"          # numpy, matplotlib (+ pymavlink, pyulog for r
 
 quanav simulate --scenario examples/light_aircraft_survey.toml --out results/aircraft --gif
 quanav simulate --scenario examples/drone_agro_mapping.toml   --out results/drone
+quanav replay results/demo.qnav.npz --write-synthetic --scenario calibrated-home --out results/replay
 quanav profiles                   # every sensor number and where it comes from
 quanav log-summary my_flight.bin --fit   # ArduPilot DataFlash, or a PX4 .ulg
 ```
@@ -106,6 +107,28 @@ modest correction, and the gap to the simulated quantum reference is large. Bett
 </details>
 
 These numbers depend on modelling assumptions listed in [docs/model.md](docs/model.md): a synthetic map tuned to EMAG2v3 at 4 km, a spatially correlated 95 nT map error, perfect platform compensation (no aircraft field), roll/pitch held by the autopilot, and a single-Gaussian EKF that cannot represent a multi-modal posterior. Read them as "where the idea is worth testing", not as performance.
+
+## v0.3 navigation stack (simulated)
+
+The planar map-matching EKF remains the baseline. v0.3 adds a local tracker and the tools around it:
+
+1. **Right-invariant EKF on \(SE_2(3)\)** (`quanav.riekf`) — rotation, velocity and position on the Lie group, plus gyro/accel bias and heading-drift bias \(b_\psi\). The process Jacobian of the bias-free error is independent of the estimated trajectory, which is why the filter stays consistent where a Euclidean EKF diverges.
+2. **90° home calibration leg** (`quanav.heading_cal`) — a short transverse leg near takeoff. Magnetometer heading alone has rank-1 observability of \((\psi, b_\psi)\); the second heading makes \(b_\psi\) observable.
+3. **Robust pose-graph loop closure** (`quanav.posegraph`) — Mahalanobis \(\chi^2\) gate against loop noise plus accumulated odometry covariance, then Huber or Cauchy M-estimators.
+4. **TT recovery** (`quanav.recovery`) — when local RI-EKF confidence drops, the existing tensor-train grid filter is the multimodal relocalization detector.
+5. **`quanav replay <log>`** — deterministic replay with ATE, RPE and NEES in JSON and Markdown. CI regenerates a synthetic log and checks the reports.
+
+Math and the simulation protocol: [docs/riekf.md](docs/riekf.md).
+
+| Benchmark (simulated) | Result |
+|---|---|
+| RI-EKF normalised NEES (target 1.0), 16-run consistency MC | 0.74 |
+| Euclidean EKF normalised NEES, same measurements | \(1.3\times 10^3\) |
+| Mag-only observability rank of \((\psi, b_\psi)\) | 1 |
+| \(b_\psi\) error, single heading → after 90° leg | 5.25° → 0.50° |
+| Far-point error, single heading → after 90° leg | 47.2 m → 6.4 m |
+| Pose-graph RMSE, false loops gated (Huber) | 5.33 m → 1.63 m |
+| `quanav replay` ATE / RPE, calibrated-home seed 5 | 0.43 m / 0.30 m |
 
 ## How it works
 
@@ -187,7 +210,7 @@ The EKF in this repository is the baseline. Design notes for the next filters li
 
 ## Roadmap
 
-- **v0.3 (planned):** multi-modal filter (TT or grid) to recover from loss of lock, Viterbi-based position fix, real EMAG2v3 windows with a download script.
+- **v0.3:** RI-EKF on \(SE_2(3)\) with \(b_\psi\), 90° home calibration, robust loop closure, TT recovery detector, and `quanav replay` ATE/RPE/NEES (simulation). Still planned: Viterbi-based position fix, real EMAG2v3 windows with a download script.
 - **Not yet measured:** runtime on a Raspberry Pi; a bench with a real RM3100. Every sensor profile of a real device stays a datasheet-based simulation until logs are contributed.
 - Longer list: [docs/roadmap.md](docs/roadmap.md).
 
@@ -226,6 +249,8 @@ Full list with notes: [docs/sources.md](docs/sources.md).
 ## По-русски коротко
 
 **Quanav** — открытый исследовательский прототип: навигация без GPS для дронов и малой авиации на дешёвых датчиках и открытых магнитных картах. Мы сравниваем три профиля: дешёвый MEMS без коррекции, тот же MEMS с привязкой к карте магнитных аномалий (EKF) и **симулированный квантовый IMU** как эталон точности. Квантовые датчики здесь — планка, а не товар: проект измеряет, насколько близко к ней подходит недорогое железо. Есть чтение настоящих логов ArduPilot (`.bin`) и PX4 (`.ulg`), подключаемый интерфейс датчиков и загрузчик карты EMAG2v3. Все цифры ошибок получены **в симуляции**. С реалистичными параметрами EMAG2v3 на высоте 4 км (ошибка карты 95 нТл, пространственно коррелированная) преимущество «MEMS + карта» по медиане в конце отказа GNSS почти пропало для самолёта (≈1,1× вместо ≈17×) и уменьшилось для дрона (≈1,8× вместо ≈3×), а симулированный квантовый эталон заметно впереди. Это не сертифицированная авионика, летать по ней нельзя. Наша позиция: это слой рядом с GNSS, а не замена.
+
+В v0.3 добавлены правоинвариантный фильтр на \(SE_2(3)\) с оценкой дрейфа курса \(b_\psi\), калибровочный галс 90° у дома, устойчивое замыкание петель и команда `quanav replay` с ATE/RPE/NEES. Все новые цифры тоже получены **в симуляции**.
 
 Квантовые сертификаты автора: [Author's quantum credentials](#authors-quantum-credentials).
 

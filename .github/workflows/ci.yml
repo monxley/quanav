@@ -30,6 +30,11 @@ jobs:
         run: pytest
       - name: Example scenario (short)
         run: quanav simulate --scenario examples/drone_agro_mapping.toml --runs 3 --out results/ci
+      - name: Deterministic replay ATE/RPE/NEES
+        run: |
+          quanav replay results/ci/flight.qnav.npz --write-synthetic --scenario calibrated-home --seed 5 --out results/ci/replay
+          test -s results/ci/replay/report.json
+          test -s results/ci/replay/report.md
       - uses: actions/upload-artifact@v4
         if: matrix.python-version == '3.12'
         with:
